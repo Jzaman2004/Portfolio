@@ -681,6 +681,7 @@ body{overflow-x:clip}
   .hero{min-height:max(100svh,620px);padding:calc(142px + env(safe-area-inset-top,0px)) 18px calc(100px + env(safe-area-inset-bottom,0px))}
   .hero-content{width:100%;max-width:100%}
   .hero h1{font-size:clamp(2.65rem,12vw,3.5rem);line-height:.9}
+  .hero-object{display:none}
   #heroAiOrb{left:16px;right:auto;top:calc(100px + env(safe-area-inset-top,0px));width:46px;height:46px}
   .jz-hero-meta{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .project-controls{width:100%;max-width:100%;overflow:visible}
@@ -1283,7 +1284,7 @@ body{overflow-x:clip}
         project.link&&`<a class="primary-action-btn" href="${project.link}" target="_blank" rel="noopener noreferrer">${project.linkText||"Live Project"} ↗</a>`,
         project.repo&&`<a class="${project.link?"secondary-action-btn":"primary-action-btn"}" href="${project.repo}" target="_blank" rel="noopener noreferrer">${project.repoText||"GitHub Repo"} ↗</a>`
       ].filter(Boolean).join("");
-      return `<article class="${classes}" data-category="${project.category}" data-project="${project.id}" tabindex="0" ${spatial?`data-spatial-card style="left:${position.x}px;top:${position.y}px`:""}><div class="card-art ${playable?"is-playable":""}">${artContent}</div><div class="card-body"><span class="jz-project-ledger-index" aria-hidden="true">${String(index+1).padStart(2,"0")} // ${project.category.toUpperCase()}</span><h3>${project.title}</h3>${actions?`<div class="project-card-actions">${actions}</div>`:""}${spatial?"":`<p>${project.description}</p><div class="tech-tags">${project.tech.map(tag=>`<span>${tag}</span>`).join("")}</div>`}<button class="details-pill" data-details="${project.id}">Details +</button></div></article>`;
+      return `<article class="${classes}" data-category="${project.category}" data-project="${project.id}" tabindex="0" ${spatial?`data-spatial-card style="left:${position.x}px;top:${position.y}px"`:""}><div class="card-art ${playable?"is-playable":""}">${artContent}</div><div class="card-body"><span class="jz-project-ledger-index" aria-hidden="true">${String(index+1).padStart(2,"0")} // ${project.category.toUpperCase()}</span><h3>${project.title}</h3>${actions?`<div class="project-card-actions">${actions}</div>`:""}${spatial?"":`<p>${project.description}</p><div class="tech-tags">${project.tech.map(tag=>`<span>${tag}</span>`).join("")}</div>`}<button class="details-pill" data-details="${project.id}">Details +</button></div></article>`;
     }
     function projectPassesFilters(project){return(activeFilter==="All"||project.category===activeFilter)&&(!activeSkill||projectMatchesSkill(project,activeSkill))}
     function featuredProjectCount(visibleCount){
@@ -2041,7 +2042,7 @@ body{overflow-x:clip}
       });
     },{passive:true});
     footerName.addEventListener("pointerleave",()=>{if(!cursorQuery.matches)return;$$(".f-char",footerName).forEach(letter=>{letter.style.setProperty("--wave-y","0");letter.style.setProperty("--wave-scale","1");letter.style.setProperty("--wave-color","transparent")})});
-    $("#skillsDomains").innerHTML=skillsByDomain.map(group=>`<details class="skill-domain jz-acc-row"><summary><h3>${group.domain}</h3><span class="jz-acc-arrow" aria-hidden="true">↓</span></summary><div class="jz-acc-body"><div class="jz-acc-inner"><ul>${group.skills.map(skill=>`<li><button type="button" data-skill-filter="${skill}">${skill}</button></li>`).join("")}</ul></div></div></details>`).join("");
+    $("#skillsDomains").innerHTML=skillsByDomain.map((group,index)=>`<details class="skill-domain jz-acc-row" ${index<2?"open":""}><summary><h3>${group.domain}</h3><span class="jz-acc-arrow" aria-hidden="true">↓</span></summary><div class="jz-acc-body"><div class="jz-acc-inner"><ul>${group.skills.map(skill=>`<li><button type="button" data-skill-filter="${skill}">${skill}</button></li>`).join("")}</ul></div></div></details>`).join("");
     $("#skillsDomains").addEventListener("click",event=>{const button=event.target.closest("[data-skill-filter]");if(button)setProjectSkillFilter(button.dataset.skillFilter)});
     $("#clinicalGrid").innerHTML=clinical.map(item=>`<article class="clinical-card"><span class="eyebrow">${item.period} · ${item.place}</span><h3>${item.organization}</h3><p>${item.role}</p><p>${item.summary}</p><span class="clinical-stat">${item.stat}</span></article>`).join("");
     function clock(){const value="NEW YORK CITY · "+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());$("#brooklynClock").textContent=value;$("#heroClock").textContent=value}
@@ -2060,10 +2061,10 @@ body{overflow-x:clip}
         hero.style.setProperty("--hero-x",`${x/rect.width*100}%`);hero.style.setProperty("--hero-y",`${y/rect.height*100}%`);
         lightWasMoved=true;updateHeroLeaderLine();
       }
-      lightHandle.addEventListener("pointerdown",event=>{lightDragging=true;lightWasMoved=false;lightHandle.setPointerCapture(event.pointerId);event.preventDefault()});
+      lightHandle.addEventListener("pointerdown",event=>{lightDragging=true;lightWasMoved=false;lightHandle.setPointerCapture(event.pointerId);hero.classList.add("light-dragged");updateHeroLeaderLine();event.preventDefault()});
       lightHandle.addEventListener("pointermove",event=>{if(lightDragging)moveHeroLight(event)});
-      lightHandle.addEventListener("pointerup",()=>{lightDragging=false;if(lightWasMoved)hero.classList.add("light-dragged")});
-      lightHandle.addEventListener("pointercancel",()=>{lightDragging=false;if(lightWasMoved)hero.classList.add("light-dragged")});
+      lightHandle.addEventListener("pointerup",()=>{lightDragging=false;hero.classList.remove("light-dragged")});
+      lightHandle.addEventListener("pointercancel",()=>{lightDragging=false;hero.classList.remove("light-dragged")});
       addEventListener("resize",()=>{if(hero.classList.contains("light-dragged"))updateHeroLeaderLine()},{passive:true});
     }
     $("#heroAiOrb").addEventListener("click",openJawadAI);
