@@ -664,6 +664,32 @@ body{overflow-x:clip}
 .project-grid .card-body{display:flex;min-width:0;flex:1;flex-direction:column}
 @media(max-width:767px){#skills .skills-domains{grid-template-columns:minmax(0,1fr)!important}#skills .skill-domain:first-child,#skills .skill-domain:last-child{grid-column:auto}}
 @media(max-width:600px){#heroAiOrb{left:16px;right:auto;top:22%;width:46px;height:46px}}
+.jz-project-ledger-index{display:inline-block;margin-bottom:6px;color:var(--gold);font:9px "JetBrains Mono",monospace;letter-spacing:.14em;opacity:.85}
+.project-grid .card.featured .card-art,.project-grid .card.featured.is-playable-card .card-art{height:auto;min-height:245px}
+.project-grid .card.single-visible{grid-column:span 12}
+@media(min-width:768px){#skills .skill-domain:last-child{grid-column:1/-1}}
+@media(min-width:601px) and (max-width:900px){.project-grid .card.tablet-full{grid-column:span 12}}
+.jz-status-strip{height:calc(32px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 42px 0}
+.jz-status-strip button{top:calc(2px + env(safe-area-inset-top,0px))}
+.dock{top:calc(48px + env(safe-area-inset-top,0px))}
+.jz-status-dismissed .dock{top:calc(16px + env(safe-area-inset-top,0px))}
+@media(max-width:600px){
+  .jz-status-strip{height:calc(32px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 38px 0 12px}
+  .jz-status-strip button{top:calc(2px + env(safe-area-inset-top,0px))}
+  .dock{top:calc(42px + env(safe-area-inset-top,0px))}
+  .jz-status-dismissed .dock{top:calc(10px + env(safe-area-inset-top,0px))}
+  .hero{min-height:max(100svh,620px);padding:calc(142px + env(safe-area-inset-top,0px)) 18px calc(100px + env(safe-area-inset-bottom,0px))}
+  .hero-content{width:100%;max-width:100%}
+  .hero h1{font-size:clamp(2.65rem,12vw,3.5rem);line-height:.9}
+  #heroAiOrb{left:16px;right:auto;top:calc(100px + env(safe-area-inset-top,0px));width:46px;height:46px}
+  .jz-hero-meta{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .project-controls{width:100%;max-width:100%;overflow:visible}
+  .filters{min-width:0;max-width:100%}
+  .project-grid{grid-template-columns:repeat(12,minmax(0,1fr));min-width:0}
+  .project-grid .card,.project-grid .card.featured{min-width:0}
+  .playable-stage{min-width:0;max-width:100%}
+  .playable-stage canvas{max-width:100%}
+}
   </style>
 </head>
 <body>
@@ -873,12 +899,10 @@ body{overflow-x:clip}
       {id:"railway",title:"Arduino Railway Control System",description:"Automated railway safety with collision prevention and track switching.",category:"Hardware",tech:["Arduino","C++","Hardware Prototyping","Sensor Integration"],ethics:"Fail-safe hardware should favor caution over speed."},
       {id:"umv",title:"Unmanned Vehicle Prototype",description:"A small autonomous vehicle designed to navigate obstacles and perform tasks.",category:"Hardware",tech:["Robotics","C++","Microcontrollers","Embedded Systems"],ethics:"An autonomous vehicle inherits the values of its stopping conditions."}
     ];
-    const featuredProjectOrder=["resqmap","space-miners","healithic","skin-cancer-pcbm","emotion-ai","gedi-biomass"];
-    for(const project of projects)project.featured=featuredProjectOrder.includes(project.id);
-    projects.sort((a,b)=>{
-      const aRank=featuredProjectOrder.indexOf(a.id),bRank=featuredProjectOrder.indexOf(b.id);
-      return (aRank<0?featuredProjectOrder.length:aRank)-(bRank<0?featuredProjectOrder.length:bRank);
-    });
+    const projectOrder=[
+      "resqmap","space-miners","healithic","skin-cancer-pcbm","emotion-ai","orrery","hopspark","nasa-hyperspectral","gedi-biomass","forager","neuronudge","sjnycsclub","cosplayforge","cs50","leo","dashboard","hacknhoard","railway","umv"
+    ];
+    projects.sort((a,b)=>projectOrder.indexOf(a.id)-projectOrder.indexOf(b.id));
 
     const triumphs=[
       ["NASA Space Apps Global Nominee (3×)","2024, 2025 & 2026","Top 0.5–1% of 30,000+ global participants across Space Miners (2026 Brookhaven Local Best Project), LEO Commons, and NASA Interactive Orrery."],
@@ -1249,21 +1273,33 @@ body{overflow-x:clip}
       if(type==="gedi")return `<div class="playable-stage" data-playable="gedi" aria-label="Rotating LiDAR forest point cloud"><canvas class="forest-canvas" width="320" height="125"></canvas><span class="playable-status" data-status>Move over a tree to inspect canopy telemetry.</span></div>`;
       return "";
     }
-    function projectMarkup(project,{spatial=false,index=0}={}){
+    function projectMarkup(project,{spatial=false,index=0,featured=false,tabletFull=false,singleVisible=false}={}){
       const playable=!spatial&&playableTypes[project.id];
       const position=spatialPositions.get(project.id)||{x:34+(index%6)*286,y:42+Math.floor(index/6)*262};
       if(spatial)spatialPositions.set(project.id,position);
-      const classes=`card ${project.featured&&!spatial?"featured":""}${playable?" is-playable-card":""}${spatial?" spatial-card":""}`;
+      const classes=`card ${featured&&!spatial?"featured":""}${tabletFull&&!spatial?" tablet-full":""}${singleVisible&&!spatial?" single-visible":""}${playable?" is-playable-card":""}${spatial?" spatial-card":""}`;
       const artContent=playable?playableMarkup(project):art(projectArtKind(project));
       const actions=spatial?"":[
         project.link&&`<a class="primary-action-btn" href="${project.link}" target="_blank" rel="noopener noreferrer">${project.linkText||"Live Project"} ↗</a>`,
         project.repo&&`<a class="${project.link?"secondary-action-btn":"primary-action-btn"}" href="${project.repo}" target="_blank" rel="noopener noreferrer">${project.repoText||"GitHub Repo"} ↗</a>`
       ].filter(Boolean).join("");
-      return `<article class="${classes}" data-category="${project.category}" data-project="${project.id}" tabindex="0" ${spatial?`data-spatial-card style="left:${position.x}px;top:${position.y}px"`:""}><div class="card-art ${playable?"is-playable":""}">${artContent}</div><div class="card-body"><span class="jz-project-ledger-index" aria-hidden="true">${String(projects.indexOf(project)+1).padStart(2,"0")}</span><h3>${project.title}</h3>${actions?`<div class="project-card-actions">${actions}</div>`:""}${spatial?"":`<p>${project.description}</p><div class="tech-tags">${project.tech.map(tag=>`<span>${tag}</span>`).join("")}</div>`}<button class="details-pill" data-details="${project.id}">Details +</button></div></article>`;
+      return `<article class="${classes}" data-category="${project.category}" data-project="${project.id}" tabindex="0" ${spatial?`data-spatial-card style="left:${position.x}px;top:${position.y}px`:""}><div class="card-art ${playable?"is-playable":""}">${artContent}</div><div class="card-body"><span class="jz-project-ledger-index" aria-hidden="true">${String(index+1).padStart(2,"0")} // ${project.category.toUpperCase()}</span><h3>${project.title}</h3>${actions?`<div class="project-card-actions">${actions}</div>`:""}${spatial?"":`<p>${project.description}</p><div class="tech-tags">${project.tech.map(tag=>`<span>${tag}</span>`).join("")}</div>`}<button class="details-pill" data-details="${project.id}">Details +</button></div></article>`;
     }
     function projectPassesFilters(project){return(activeFilter==="All"||project.category===activeFilter)&&(!activeSkill||projectMatchesSkill(project,activeSkill))}
+    function featuredProjectCount(visibleCount){
+      for(let count=0;count<=visibleCount;count++)if(count%2===0&&(visibleCount-count)%3===0)return count;
+      return visibleCount;
+    }
     function renderProjects(){
-      $("#projectGrid").innerHTML=projects.map((project,index)=>projectMarkup(project,{index})).join("");
+      const visibleProjects=projects.filter(projectPassesFilters),featuredCount=featuredProjectCount(visibleProjects.length);
+      const featuredIds=new Set(visibleProjects.slice(0,featuredCount).map(project=>project.id));
+      const tabletFullId=visibleProjects.length%2?visibleProjects.at(-1)?.id:"";
+      $("#projectGrid").innerHTML=projects.map((project,index)=>projectMarkup(project,{
+        index,
+        featured:featuredIds.has(project.id),
+        tabletFull:project.id===tabletFullId,
+        singleVisible:visibleProjects.length===1&&project.id===tabletFullId
+      })).join("");
       $$("#projectGrid .card").forEach(card=>card.classList.toggle("filtered-out",!projectPassesFilters(projects.find(item=>item.id===card.dataset.project))));
       updateProjectFilterStatus();
       initPlayables($("#projectGrid"));
@@ -1603,11 +1639,12 @@ body{overflow-x:clip}
     showTrophy(0);
     const trophyHero=$("#trophyHero");
     trophyHero.addEventListener("pointermove",event=>{
+      if(!cursorQuery.matches)return;
       const rect=trophyHero.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
       trophyHero.style.setProperty("--trophy-x",`${x*100}%`);trophyHero.style.setProperty("--trophy-y",`${y*100}%`);
       trophyHero.style.transform=`perspective(1100px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*7}deg)`;
     });
-    trophyHero.addEventListener("pointerleave",()=>{trophyHero.style.transform="";trophyHero.style.setProperty("--trophy-x","50%");trophyHero.style.setProperty("--trophy-y","45%")});
+    trophyHero.addEventListener("pointerleave",()=>{if(!cursorQuery.matches)return;trophyHero.style.transform="";trophyHero.style.setProperty("--trophy-x","50%");trophyHero.style.setProperty("--trophy-y","45%")});
 
     $("#educationGrid").innerHTML=education.map((item,index)=>`
       <article class="timeline-card edu-card" tabindex="0" data-education="${index}">
@@ -1633,13 +1670,19 @@ body{overflow-x:clip}
       const item=experiences[Number(card.dataset.experience)];
       openDrawer(`<span class="eyebrow">${item.period} · ${item.place}</span><h2>${item.title}</h2><p>${item.description}</p><h3>Impact</h3><p>${item.impact}</p><h3>Professional Philosophy</h3><p>${item.philosophy}</p><div class="tech-tags">${item.tech.map(technology=>`<span>${technology}</span>`).join("")}</div>`);
     }));
-    const journeySpine=$("#journeySpine"),journeySpineLength=journeySpine.getTotalLength();
+    const journeyRoute=$(".journey-route"),journeySpine=$("#journeySpine"),journeySpineLength=journeySpine.getTotalLength();
     journeySpine.style.strokeDasharray=String(journeySpineLength);
     function updateJourneySpine(){
-      const rect=$("#journey").getBoundingClientRect(),progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(rect.height+innerHeight)));
+      if(reduceMotion.matches||document.body.classList.contains("cv-mode")){
+        journeySpine.style.strokeDashoffset="0";
+        return;
+      }
+      const rect=journeyRoute.getBoundingClientRect(),startLine=innerHeight*.80,endLine=innerHeight*.68;
+      const travel=Math.max(1,rect.height+(startLine-endLine));
+      const progress=Math.max(0,Math.min(1,(startLine-rect.top)/travel));
       journeySpine.style.strokeDashoffset=String(journeySpineLength*(1-progress));
     }
-    addEventListener("scroll",updateJourneySpine,{passive:true});addEventListener("resize",updateJourneySpine,{passive:true});updateJourneySpine();
+    addEventListener("scroll",updateJourneySpine,{passive:true});addEventListener("resize",updateJourneySpine,{passive:true});reduceMotion.addEventListener?.("change",updateJourneySpine);updateJourneySpine();
 
     $("#leadershipSpotlight").innerHTML=leadership.slice(0,3).map((item,index)=>`<article class="leadership-hero-card"><span class="eyebrow">EXECUTIVE SPOTLIGHT · 0${index+1}</span><h3>${item[0]}</h3><span class="leadership-role">${item[1]}</span><p>${item[2]}</p><div class="impact-pills">${leadershipBadges[index].map(badge=>`<span>${badge}</span>`).join("")}</div></article>`).join("");
     $("#leadershipGovernance").innerHTML=leadership.slice(3).map((item,index)=>`<details class="leadership-row" open><summary><strong>0${index+4}</strong><span>${item[0]} · ${item[1]}</span></summary><div><div class="leadership-chips">${governanceChips[index].map(chip=>`<span>${chip}</span>`).join("")}</div><p>${item[2]}</p></div></details>`).join("");
@@ -1674,8 +1717,8 @@ body{overflow-x:clip}
     }
     deckToggle.addEventListener("click",()=>setDeckMode(!fannedDeck));
     credentialDecks.forEach(deck=>{
-      deck.addEventListener("pointermove",event=>{if(fannedDeck)layoutCredentialDeck(deck,event.clientX-deck.getBoundingClientRect().left)});
-      deck.addEventListener("pointerleave",()=>{if(fannedDeck)layoutCredentialDeck(deck)});
+      deck.addEventListener("pointermove",event=>{if(cursorQuery.matches&&fannedDeck)layoutCredentialDeck(deck,event.clientX-deck.getBoundingClientRect().left)});
+      deck.addEventListener("pointerleave",()=>{if(cursorQuery.matches&&fannedDeck)layoutCredentialDeck(deck)});
       deck.addEventListener("click",event=>{
         const card=event.target.closest("[data-credential-card]");if(!card||event.target.closest("a"))return;
         const wasFlipped=card.classList.contains("is-flipped");
@@ -1932,11 +1975,11 @@ body{overflow-x:clip}
     $$("[data-discord-copy]").forEach(button=>button.addEventListener("click",event=>copyText("jzaman","Discord username 'jzaman' copied!",event.currentTarget)));
     const resumeButton=$(".resume-button");
     resumeButton.addEventListener("pointermove",event=>{
-      if(!matchMedia("(pointer:fine)").matches||reduceMotion.matches)return;
+      if(!cursorQuery.matches||reduceMotion.matches)return;
       const rect=resumeButton.getBoundingClientRect(),dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);
       resumeButton.style.transform=`translate(${dx*.11}px,${dy*.15}px)`;
     },{passive:true});
-    resumeButton.addEventListener("pointerleave",()=>resumeButton.style.transform="");
+    resumeButton.addEventListener("pointerleave",()=>{if(cursorQuery.matches)resumeButton.style.transform=""});
 
     const starfieldCanvas=$("#starfieldCanvas"),starfieldContext=starfieldCanvas.getContext("2d"),starCount=$("#starCount"),customStars=[];
     const ambientStars=Array.from({length:18},(_,index)=>({x:((index*47)%97+1)/100,y:((index*29)%83+8)/100,size:.35+(index%4)*.16}));
@@ -1991,13 +2034,14 @@ body{overflow-x:clip}
     const footerName=$(".footer-name"),footerText=footerName.textContent;
     footerName.innerHTML=Array.from(footerText,char=>`<span class="f-char" aria-hidden="true">${char===" "?"&nbsp;":char}</span>`).join("");
     footerName.addEventListener("pointermove",event=>{
+      if(!cursorQuery.matches)return;
       $$(".f-char",footerName).forEach(letter=>{
         const rect=letter.getBoundingClientRect(),distance=Math.hypot(event.clientX-(rect.left+rect.width/2),event.clientY-(rect.top+rect.height/2)),strength=Math.max(0,1-distance/140);
         letter.style.setProperty("--wave-y",`${-14*strength}px`);letter.style.setProperty("--wave-scale",String(1+strength*.08));letter.style.setProperty("--wave-color",strength>.12?"#ffd700":"transparent");
       });
     },{passive:true});
-    footerName.addEventListener("pointerleave",()=>$$(".f-char",footerName).forEach(letter=>{letter.style.setProperty("--wave-y","0");letter.style.setProperty("--wave-scale","1");letter.style.setProperty("--wave-color","transparent")}));
-    $("#skillsDomains").innerHTML=skillsByDomain.map((group,index)=>`<details class="skill-domain jz-acc-row" ${index===0?"open":""}><summary><h3>${group.domain}</h3><span class="jz-acc-arrow" aria-hidden="true">↓</span></summary><div class="jz-acc-body"><div class="jz-acc-inner"><ul>${group.skills.map(skill=>`<li><button type="button" data-skill-filter="${skill}">${skill}</button></li>`).join("")}</ul></div></div></details>`).join("");
+    footerName.addEventListener("pointerleave",()=>{if(!cursorQuery.matches)return;$$(".f-char",footerName).forEach(letter=>{letter.style.setProperty("--wave-y","0");letter.style.setProperty("--wave-scale","1");letter.style.setProperty("--wave-color","transparent")})});
+    $("#skillsDomains").innerHTML=skillsByDomain.map(group=>`<details class="skill-domain jz-acc-row"><summary><h3>${group.domain}</h3><span class="jz-acc-arrow" aria-hidden="true">↓</span></summary><div class="jz-acc-body"><div class="jz-acc-inner"><ul>${group.skills.map(skill=>`<li><button type="button" data-skill-filter="${skill}">${skill}</button></li>`).join("")}</ul></div></div></details>`).join("");
     $("#skillsDomains").addEventListener("click",event=>{const button=event.target.closest("[data-skill-filter]");if(button)setProjectSkillFilter(button.dataset.skillFilter)});
     $("#clinicalGrid").innerHTML=clinical.map(item=>`<article class="clinical-card"><span class="eyebrow">${item.period} · ${item.place}</span><h3>${item.organization}</h3><p>${item.role}</p><p>${item.summary}</p><span class="clinical-stat">${item.stat}</span></article>`).join("");
     function clock(){const value="NEW YORK CITY · "+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());$("#brooklynClock").textContent=value;$("#heroClock").textContent=value}
@@ -2062,10 +2106,10 @@ body{overflow-x:clip}
     function stopHeroCanvas(){if(heroFrame){cancelAnimationFrame(heroFrame);heroFrame=0}}
     function drawHeroCanvas(){heroFrame=0;if(!heroInView||document.hidden||reduceMotion.matches||document.body.classList.contains("cv-mode"))return;heroCtx.clearRect(0,0,heroWidth,heroHeight);const scale=Math.min(devicePixelRatio||1,2),px=pointer.x*scale,py=pointer.y*scale;for(const node of constellation){node.x+=node.vx;node.y+=node.vy;if(node.x<0||node.x>1)node.vx*=-1;if(node.y<0||node.y>1)node.vy*=-1;const x=node.x*heroWidth,y=node.y*heroHeight,dx=x-px,dy=y-py,distance=Math.hypot(dx,dy),warp=pointer.active&&distance<190*scale?Math.max(0,1-distance/(190*scale))*10*scale:0;const drawX=pointer.active&&distance?x+dx/distance*warp:x,drawY=pointer.active&&distance?y+dy/distance*warp:y;heroCtx.fillStyle="rgba(255,215,0,.42)";heroCtx.fillRect(drawX,drawY,1.3*scale,1.3*scale);if(pointer.active&&distance<190*scale){heroCtx.strokeStyle=`rgba(255,215,0,${(1-distance/(190*scale))*.23})`;heroCtx.lineWidth=.7*scale;heroCtx.beginPath();heroCtx.moveTo(drawX,drawY);heroCtx.lineTo(px,py);heroCtx.stroke()}}heroFrame=requestAnimationFrame(drawHeroCanvas)}
     function updateHeroCanvas(){if(!heroCtx)return;const pause=!heroInView||document.hidden||reduceMotion.matches||document.body.classList.contains("cv-mode");if(pause){heroPaused=true;stopHeroCanvas();heroCtx.clearRect(0,0,heroWidth,heroHeight);return}if(heroPaused||!heroFrame){heroPaused=false;heroFrame=requestAnimationFrame(drawHeroCanvas)}}
-    if(heroCtx){resizeHeroCanvas();updateHeroCanvas();addEventListener("resize",resizeHeroCanvas,{passive:true});heroSection.addEventListener("pointermove",event=>{const rect=heroSection.getBoundingClientRect();pointer={x:event.clientX-rect.left,y:event.clientY-rect.top,active:true}},{passive:true});heroSection.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});if("IntersectionObserver" in window)new IntersectionObserver(entries=>{heroInView=entries[0].isIntersecting;updateHeroCanvas()}).observe(heroSection);document.addEventListener("visibilitychange",updateHeroCanvas);reduceMotion.addEventListener?.("change",updateHeroCanvas)}
-    const heroCta=$(".hero-cta");heroCta.addEventListener("pointermove",event=>{if(!matchMedia("(pointer:fine)").matches||reduceMotion.matches)return;const rect=heroCta.getBoundingClientRect(),dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);heroCta.style.transform=`translate(${dx*.12}px,${dy*.18}px)`},{passive:true});heroCta.addEventListener("pointerleave",()=>heroCta.style.transform="");
+    if(heroCtx){resizeHeroCanvas();updateHeroCanvas();addEventListener("resize",resizeHeroCanvas,{passive:true});heroSection.addEventListener("pointermove",event=>{if(!cursorQuery.matches)return;const rect=heroSection.getBoundingClientRect();pointer={x:event.clientX-rect.left,y:event.clientY-rect.top,active:true}},{passive:true});heroSection.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});if("IntersectionObserver" in window)new IntersectionObserver(entries=>{heroInView=entries[0].isIntersecting;updateHeroCanvas()}).observe(heroSection);document.addEventListener("visibilitychange",updateHeroCanvas);reduceMotion.addEventListener?.("change",updateHeroCanvas)}
+    const heroCta=$(".hero-cta");heroCta.addEventListener("pointermove",event=>{if(!cursorQuery.matches||reduceMotion.matches)return;const rect=heroCta.getBoundingClientRect(),dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);heroCta.style.transform=`translate(${dx*.12}px,${dy*.18}px)`},{passive:true});heroCta.addEventListener("pointerleave",()=>{if(cursorQuery.matches)heroCta.style.transform=""});
 
-    document.body.classList.remove("cv-mode");$("#cvBtn").classList.remove("active");updateHeroCanvas();$("#cvBtn").addEventListener("click",()=>{const active=document.body.classList.toggle("cv-mode");$("#cvBtn").classList.toggle("active",active);updateHeroCanvas();showToast(active?"Focus Mode enabled":"Showcase Mode restored")});
+    document.body.classList.remove("cv-mode");$("#cvBtn").classList.remove("active");updateHeroCanvas();updateJourneySpine();$("#cvBtn").addEventListener("click",()=>{const active=document.body.classList.toggle("cv-mode");$("#cvBtn").classList.toggle("active",active);updateHeroCanvas();updateJourneySpine();showToast(active?"Focus Mode enabled":"Showcase Mode restored")});
     $("#termBtn").addEventListener("click",openTerminal);$("#tourBtn").addEventListener("click",startRecruiterTour);$("#homeTourBtn").addEventListener("click",startRecruiterTour);
     const activePill=$(".jz-active-pill"),dockLinks=$$(".dock-links a");
     function updateDockActive(active){
@@ -2073,22 +2117,26 @@ body{overflow-x:clip}
       if(!anchor){activePill.style.opacity="0";return}
       activePill.style.left=`${anchor.offsetLeft}px`;activePill.style.width=`${anchor.offsetWidth}px`;activePill.style.opacity="1";
     }
+    function updateActiveChapter(){
+      const active=[...$$("section[data-chapter]")].reverse().find(section=>section.getBoundingClientRect().top<innerHeight*.45);
+      if(active){$("#chapterLabel").textContent=active.dataset.chapter;updateDockActive(active)}
+    }
     let last=scrollY;addEventListener("scroll",()=>{
       $(".dock").classList.toggle("retracted",scrollY>last&&scrollY>160);last=scrollY;
       const max=document.documentElement.scrollHeight-innerHeight;
       $("#threadPath").style.strokeDashoffset=String(100-(max?scrollY/max:0)*100);
-      const active=[...$$("section[data-chapter]")].reverse().find(section=>section.getBoundingClientRect().top<innerHeight*.45);
-      if(active){$("#chapterLabel").textContent=active.dataset.chapter;updateDockActive(active)}
+      updateActiveChapter();
       updateScrollProgress();
     },{passive:true});
-    addEventListener("resize",()=>{const active=[...$$("section[data-chapter]")].reverse().find(section=>section.getBoundingClientRect().top<innerHeight*.45);if(active)updateDockActive(active)},{passive:true});
+    addEventListener("resize",updateActiveChapter,{passive:true});
+    updateActiveChapter();requestAnimationFrame(updateActiveChapter);
 
     const spotlightSelector=".card,.trophy,.trophy-tile,.timeline-card,.cert-card,.honors-card,.conference-card,.conference-row,.clinical-card,.press-card,.featured-press-card,.skill-domain,.museum-vitrine,.leadership-hero-card,.leadership-row,.credential-face";
-    addEventListener("pointermove",event=>{const card=event.target.closest(spotlightSelector);if(!card)return;const rect=card.getBoundingClientRect();card.classList.add("glass-spotlight");card.style.setProperty("--px",`${event.clientX-rect.left}px`);card.style.setProperty("--py",`${event.clientY-rect.top}px`)},{passive:true});
-    document.addEventListener("pointerout",event=>{const card=event.target.closest(spotlightSelector);if(card&&!card.contains(event.relatedTarget))card.classList.remove("glass-spotlight")},{passive:true});
+    addEventListener("pointermove",event=>{if(!cursorQuery.matches)return;const card=event.target.closest(spotlightSelector);if(!card)return;const rect=card.getBoundingClientRect();card.classList.add("glass-spotlight");card.style.setProperty("--px",`${event.clientX-rect.left}px`);card.style.setProperty("--py",`${event.clientY-rect.top}px`)},{passive:true});
+    document.addEventListener("pointerout",event=>{if(!cursorQuery.matches)return;const card=event.target.closest(spotlightSelector);if(card&&!card.contains(event.relatedTarget))card.classList.remove("glass-spotlight")},{passive:true});
     const phrases=["Architect of Ethical Intelligence","Triple Major: CS · Math · Business (4.00 GPA)","3× NASA Space Apps Global Nominee","CRA Outstanding Undergraduate Researcher (HM)","NRHC Paper of the Year Winner"];let pi=0;setInterval(()=>{if(reduceMotion.matches||document.body.classList.contains("cv-mode"))return;pi=(pi+1)%phrases.length;let j=0;const scramble=setInterval(()=>{$("#glyph").textContent=phrases[pi].slice(0,j++)+"#";if(j>phrases[pi].length){clearInterval(scramble);$("#glyph").textContent=phrases[pi]}},35)},4200);
 
-    if(matchMedia("(pointer:fine)").matches){const ring=$("#cursorRing");let x=0,y=0,rx=0,ry=0,hasMoved=false,cursorFrame=0;addEventListener("pointermove",event=>{x=event.clientX;y=event.clientY;if(!hasMoved){rx=x;ry=y;hasMoved=true;ring.style.opacity="1"}if(!cursorFrame)cursorFrame=requestAnimationFrame(cursor)},{passive:true});function cursor(){cursorFrame=0;rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;if(Math.abs(x-rx)>=.25||Math.abs(y-ry)>=.25)cursorFrame=requestAnimationFrame(cursor)}}
+    if(cursorQuery.matches){const ring=$("#cursorRing");let x=0,y=0,rx=0,ry=0,hasMoved=false,cursorFrame=0;addEventListener("pointermove",event=>{x=event.clientX;y=event.clientY;if(!hasMoved){rx=x;ry=y;hasMoved=true;ring.style.opacity="1"}if(!cursorFrame)cursorFrame=requestAnimationFrame(cursor)},{passive:true});function cursor(){cursorFrame=0;rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;if(Math.abs(x-rx)>=.25||Math.abs(y-ry)>=.25)cursorFrame=requestAnimationFrame(cursor)}}
 
     document.addEventListener("keydown",event=>{if(event.repeat||!["Enter"," "].includes(event.key))return;const card=event.target.closest('[tabindex="0"]');if(!card||event.target!==card||card.matches("#home h1"))return;event.preventDefault();card.click()});
     // === JS: BLOCK 6 ===
@@ -2498,9 +2546,12 @@ body{overflow-x:clip}
     // === JS: BLOCK 7 ===
     const myAiWidget=$("#myAiWidget"),myAiToggle=$("#myAiToggle"),myAiPanel=$("#myAiPanel"),myAiMessages=$("#myAiMessages"),myAiStarters=$("#myAiStarters"),myAiInput=$("#myAiInput"),myAiForm=$("#myAiForm"),myAiSend=$("#myAiSend"),myAiStatus=$("#myAiStatus"),myAiRetry=$("#myAiRetry");
     const homeHero=$("#home");
-    function syncAiToggleVisibility(){myAiWidget.classList.toggle("is-past-hero",homeHero.getBoundingClientRect().bottom<=0)}
+    function syncAiToggleVisibility(){
+      const rect=homeHero.getBoundingClientRect(),visibleHeight=Math.max(0,Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top));
+      myAiWidget.classList.toggle("is-past-hero",visibleHeight/Math.max(1,rect.height)<.35&&rect.top<0);
+    }
     if("IntersectionObserver" in window){
-      const homeObserver=new IntersectionObserver(([entry])=>myAiWidget.classList.toggle("is-past-hero",!entry.isIntersecting&&entry.boundingClientRect.bottom<=0),{threshold:0});
+      const homeObserver=new IntersectionObserver(([entry])=>myAiWidget.classList.toggle("is-past-hero",entry.intersectionRatio<.35&&entry.boundingClientRect.top<0),{threshold:[0,.35]});
       homeObserver.observe(homeHero);
     }else addEventListener("scroll",syncAiToggleVisibility,{passive:true});
     syncAiToggleVisibility();
