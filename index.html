@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--obsidian);color:var(--ivory);line-height:1.6;overflow-x:hidden}body.cv-mode .cursor-core,body.cv-mode .cursor-ring{display:none!important}body.cv-mode .trophy-hero-content,body.cv-mode #biasLens:before,body.cv-mode .tour-progress span.running,body.cv-mode .tour-highlight,body.cv-mode .debate-shock{animation:none!important}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{cursor:pointer}h1,h2,h3,h4,h5{font-family:"Bodoni Moda",Georgia,serif;font-weight:500}
 .dock{position:fixed;z-index:100;top:16px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 28px));height:58px;border-radius:999px;display:flex;align-items:center;padding:7px 10px;border:1px solid rgba(255,215,0,.18);background:linear-gradient(135deg,rgba(248,245,240,.08),rgba(17,17,24,.45));box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(22px);transition:transform .35s}.dock.retracted{transform:translate(-50%,-100px)}.dock-logo{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,215,0,.35);background:transparent;color:var(--gold);font-family:"Bodoni Moda",serif}.dock-links{display:flex;gap:clamp(10px,1.8vw,24px);margin:auto}.dock-links a{font-size:.72rem;color:rgba(248,245,240,.78)}.dock-links a:hover{color:var(--gold)}.dock-actions{display:flex;gap:5px}.dock-actions button{height:40px;min-width:40px;border:1px solid transparent;border-radius:50%;background:rgba(248,245,240,.06);color:var(--ivory)}.dock-actions button:hover,.dock-actions button.active{color:var(--gold);border-color:rgba(255,215,0,.3)}
 .thread{position:fixed;right:10px;top:86px;bottom:72px;width:40px;z-index:40;pointer-events:none}.thread svg{width:100%;height:100%}.thread path{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100}.thread span{position:absolute;right:-7px;bottom:-25px;color:var(--gold);font:8px "JetBrains Mono",monospace;writing-mode:vertical-rl}
-.full-menu,.palette-backdrop,.modal-backdrop{position:fixed;inset:0;z-index:300}.full-menu{background:rgba(10,10,10,.96);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:88px 24px 48px;opacity:0;visibility:hidden;transition:.35s}.full-menu.open{opacity:1;visibility:visible}.full-menu nav{margin:auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem clamp(1.25rem,4vw,3rem)}.full-menu nav a{font-family:"Bodoni Moda",serif;font-size:clamp(1.15rem,2.2vw,1.85rem);line-height:1.25;padding:6px 0;color:rgba(248,245,240,.55)}.full-menu nav a:hover{color:var(--gold)}.close-menu{position:absolute;right:28px;top:20px;border:0;background:none;color:var(--ivory);font-size:2rem}
+.full-menu,.palette-backdrop,.modal-backdrop{position:fixed;inset:0;z-index:300}.full-menu{background:rgba(10,10,10,.96);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:88px 24px 48px;opacity:0;visibility:hidden;transition:.35s}.full-menu.open{opacity:1;visibility:visible}.full-menu-inner{margin:auto;width:min(760px,100%);display:grid;gap:28px}.full-menu nav{margin:auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem clamp(1.25rem,4vw,3rem)}.full-menu nav a{font-family:"Bodoni Moda",serif;font-size:clamp(1.15rem,2.2vw,1.85rem);line-height:1.25;padding:6px 0;color:rgba(248,245,240,.55)}.full-menu nav a:hover{color:var(--gold)}.full-menu-tools{padding-top:22px;border-top:1px solid rgba(255,215,0,.16);display:grid;gap:12px}.full-menu-tool-grid{display:flex;flex-wrap:wrap;gap:10px}.full-menu-tool-grid button{border:1px solid rgba(255,215,0,.22);background:rgba(248,245,240,.05);color:var(--ivory);padding:.62rem 1rem;border-radius:999px;font:11px "JetBrains Mono",monospace;display:inline-flex;align-items:center;gap:8px}.full-menu-tool-grid button:hover,.full-menu-tool-grid button.active{color:var(--gold);border-color:rgba(255,215,0,.55);background:rgba(255,215,0,.09)}.close-menu{position:absolute;right:28px;top:20px;border:0;background:none;color:var(--ivory);font-size:2rem}
 body.scroll-locked{overflow:hidden}
 .palette-backdrop{background:rgba(10,10,10,.76);display:grid;place-items:start center;padding-top:18vh;opacity:0;visibility:hidden}.palette-backdrop.open{opacity:1;visibility:visible}.palette{width:min(650px,calc(100% - 28px));border:1px solid rgba(255,215,0,.18);border-radius:18px;padding:10px;background:rgba(17,17,24,.92);backdrop-filter:blur(22px)}.palette input{width:100%;height:54px;border:0;border-radius:12px;padding:0 18px;background:rgba(248,245,240,.06);color:var(--ivory);outline:none}.palette button{display:block;width:100%;border:0;background:transparent;color:var(--ivory);text-align:left;padding:.75rem 1rem}.palette button:hover{color:var(--gold)}
 .hero{min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:110px 24px 60px}.hero:before,.hero:after{content:"";position:absolute;z-index:-1;left:56%;top:51%;border:1px solid rgba(255,215,0,.075);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-17deg)}.hero:before{width:min(76vw,920px);height:min(52vw,620px)}.hero:after{width:min(89vw,1080px);height:min(63vw,760px);border-color:rgba(248,245,240,.035);transform:translate(-50%,-50%) rotate(9deg)}.hero-content{position:relative;z-index:2}.hero h1{font-size:clamp(4rem,12vw,9.5rem);line-height:.82;letter-spacing:-.06em;margin:.2em 0}.eyebrow{color:var(--gold);font:10px "JetBrains Mono",monospace;letter-spacing:.16em}.glyph{min-height:2em;color:var(--gold);font:15px "JetBrains Mono",monospace}.hero-cta,.outline-button,.resume-button{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,215,0,.32);border-radius:999px;padding:.9rem 1.25rem;background:rgba(255,215,0,.08);color:var(--ivory)}
@@ -35,7 +35,7 @@ body.scroll-locked{overflow:hidden}
 .toast{position:fixed;z-index:700;left:50%;bottom:28px;transform:translate(-50%,20px);border:1px solid rgba(255,215,0,.25);border-radius:999px;background:var(--midnight);padding:.7rem 1rem;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
 .cursor-ring{position:fixed;pointer-events:none;z-index:2000;left:0;top:0;width:34px;height:34px;border:1px solid rgba(255,215,0,.55);border-radius:50%;opacity:0;will-change:transform;transition:opacity .2s ease;display:none}@media(pointer:fine){.cursor-ring{display:block}}
 @media(max-width:900px){.dock-links{display:none}.thread{display:none}.triumph-grid{grid-template-columns:repeat(2,1fr)}.global-grid{grid-template-columns:repeat(2,1fr)}.project-grid .card,.project-grid .card.featured{grid-column:span 6}.timeline-wrap{grid-template-columns:1fr}.dwell{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}.contact-layout{grid-template-columns:1fr}.resume-showcase{flex-direction:column}}
-@media(max-width:600px){.section{padding:90px 16px}.dock-actions #soundBtn{display:none}.hero h1{font-size:3.7rem}.full-menu nav{grid-template-columns:1fr}.project-controls{top:80px;border-radius:16px;flex-wrap:wrap}.view-switch{margin-left:0}.project-grid .card,.project-grid .card.featured{grid-column:span 12}.research-grid,.education-grid,.experience-grid,.cert-grid,.honors-grid,.conference-grid,.triumph-grid,.global-grid{grid-template-columns:1fr}.ide-form label{grid-template-columns:28px 62px 1fr}.footer-name{font-size:3.5rem}}
+@media(max-width:600px){.section{padding:90px 16px}.hero h1{font-size:3.7rem}.full-menu nav{grid-template-columns:1fr}.project-controls{top:80px;border-radius:16px;flex-wrap:wrap}.view-switch{margin-left:0}.project-grid .card,.project-grid .card.featured{grid-column:span 12}.research-grid,.education-grid,.experience-grid,.cert-grid,.honors-grid,.conference-grid,.triumph-grid,.global-grid{grid-template-columns:1fr}.ide-form label{grid-template-columns:28px 62px 1fr}.footer-name{font-size:3.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .liquid-glass{background:linear-gradient(135deg,rgba(248,245,240,.08),rgba(17,17,24,.45));border:1px solid rgba(255,215,0,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
 main,footer{position:relative;z-index:1}
@@ -45,6 +45,7 @@ body.blueprint-mode [data-chapter]::before{content:attr(data-chapter);position:a
 @property --sheen-angle{syntax:"<angle>";initial-value:135deg;inherits:false}
 .section-heading p,.card p,.trophy p,.honors-card p,.conference-card p,.timeline-card p,.cert-card p,.global-card p{color:rgba(248,245,240,.80)}
 .journey-groups{display:grid;gap:46px}.journey-group,.credential-group{scroll-margin-top:96px}.journey-group h3,.credential-group h3{margin:0 0 18px;font:500 clamp(1.7rem,3vw,2.4rem) "Bodoni Moda",Georgia,serif}.dwell{align-self:start;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}.dwell strong{font-size:2rem}.skills-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.6fr);gap:28px;align-items:start}.skills-domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.skill-domain{padding:20px;border:1px solid rgba(255,215,0,.12);border-radius:14px;background:rgba(248,245,240,.025)}.skill-domain h3{color:var(--gold);font:10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}.skill-domain ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none}.skill-domain li,.press-tag{border:1px solid rgba(255,215,0,.14);border-radius:999px;padding:.3rem .6rem;color:var(--platinum);font-size:.72rem}.clinical-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.clinical-card{padding:24px;border:1px solid rgba(255,215,0,.12);border-radius:14px;background:rgba(248,245,240,.025)}.clinical-card:first-child{grid-row:span 2}.clinical-card h3{margin:.5rem 0}.clinical-card p{color:rgba(248,245,240,.80);font-size:.9rem}.clinical-card .eyebrow{font-size:9px}.press-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.press-card{min-height:150px;padding:20px;border:1px solid rgba(255,215,0,.12);border-radius:12px;background:rgba(248,245,240,.025)}.press-card h3{margin:.6rem 0;font-size:1.1rem}.coursework-group{margin:14px 0}.coursework-group h4{color:var(--gold);font:10px "JetBrains Mono",monospace;letter-spacing:.1em;margin-bottom:6px}.coursework-group ul{padding-left:18px;color:rgba(248,245,240,.80)}
+.education-duo .education-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.edu-card{display:flex;flex-direction:column;gap:16px;min-height:360px;margin:0;padding:clamp(26px,3.2vw,38px);border-color:rgba(255,215,0,.24);cursor:pointer}.edu-card:before{display:none}.edu-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.edu-gpa{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.1);color:var(--gold);border-radius:999px;padding:.35rem .75rem;font:600 11px "JetBrains Mono",monospace;white-space:nowrap}.edu-card h3{font-size:clamp(1.75rem,2.5vw,2.3rem);line-height:1.12;margin:0}.edu-degree{color:var(--ivory);font-size:1rem;font-weight:500;margin:0}.edu-block{display:grid;gap:8px;padding-top:12px;border-top:1px solid rgba(255,215,0,.12)}.edu-label{color:var(--gold);font:9px "JetBrains Mono",monospace;letter-spacing:.14em}.edu-majors{list-style:none;display:grid;gap:6px;color:rgba(248,245,240,.88);font-size:.92rem}.edu-majors li:before{content:"— ";color:var(--gold)}.edu-highlights{display:flex;flex-wrap:wrap;gap:7px}.edu-highlights span{font-size:.72rem;padding:.32rem .65rem;border-radius:999px;border:1px solid rgba(255,215,0,.2);color:var(--platinum)}.edu-cue{margin-top:auto;padding-top:10px;color:var(--gold);font:10px "JetBrains Mono",monospace;letter-spacing:.06em}
 @media(max-width:900px){.skills-layout{grid-template-columns:1fr}.press-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.skills-domains,.clinical-grid,.press-strip{grid-template-columns:1fr}.clinical-card:first-child{grid-row:auto}.dwell{grid-template-columns:repeat(2,1fr)}}
 /* === CSS: BLOCK 2 === */
@@ -199,7 +200,7 @@ body.cv-mode #homeCanvas{display:none!important}
 .education-duo{margin-bottom:56px}
 .education-duo>h3,.journey-experience>h3{margin-bottom:18px;font:500 2rem "Bodoni Moda",Georgia,serif}
 .education-duo .education-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.education-duo .timeline-card{height:100%;padding:24px;border-color:rgba(255,215,0,.2);background:linear-gradient(145deg,rgba(255,215,0,.055),rgba(17,17,24,.45))}
+.education-duo .timeline-card:not(.edu-card){height:100%;padding:24px;border-color:rgba(255,215,0,.2);background:linear-gradient(145deg,rgba(255,215,0,.055),rgba(17,17,24,.45))}
 .journey-route{position:relative;min-height:520px;padding:8px 0 8px 72px}
 .journey-spine{position:absolute;left:18px;top:0;width:40px;height:100%;overflow:visible}
 .journey-spine path{fill:none;stroke:rgba(255,215,0,.82);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px rgba(255,215,0,.38))}
@@ -309,7 +310,7 @@ body.cv-mode #homeCanvas{display:none!important}
 .contact-socials a,.contact-socials button{border:1px solid rgba(255,215,0,.14);border-radius:9px;padding:.48rem .55rem;background:rgba(248,245,240,.025);color:var(--platinum);font-size:.7rem}
 .contact-socials a:hover,.contact-socials button:hover{border-color:rgba(255,215,0,.5);color:var(--gold)}
 .socials{flex-wrap:wrap;align-items:center}
-.socials button{border:0;border-bottom:1px solid rgba(255,215,0,.2);background:transparent;color:var(--platinum);font-size:.75rem}
+.socials button{border:0;border-bottom:1px solid rgba(255,215,0,.2);background:transparent;color:var(--platinum);font-size:inherit}
 .socials button:hover{color:var(--gold)}
 .gold-spark{position:fixed;z-index:800;width:4px;height:4px;border-radius:50%;background:#ffd700;box-shadow:0 0 9px rgba(255,215,0,.9);pointer-events:none}
 .starfield{width:min(1000px,100%);margin:0 auto 56px}
@@ -320,7 +321,7 @@ body.cv-mode #homeCanvas{display:none!important}
 @media(max-width:600px){.featured-press,.press-strip{grid-template-columns:1fr}.resume-showcase{gap:24px}.resume-fan{height:270px}.global-telemetry{min-height:0}.city-pills{justify-content:flex-start}.conference-row summary{gap:6px;padding:14px}.conference-row summary strong{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.credential-inner,.credential-card,.resume-fan div,.footer-name .f-char{transition:none!important}.globe-shell{scroll-behavior:auto}}
 /* === CSS: BLOCK 6 === */
-.dock-actions #soundBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+#soundBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .eq-bars{display:none;align-items:center;gap:2px;height:14px}
 .eq-bars.active{display:inline-flex}
 .eq-bars i{display:block;width:2px;height:4px;border-radius:2px;background:var(--gold);animation:eq-bounce .55s ease-in-out infinite alternate}
@@ -507,7 +508,7 @@ html,body{overflow-x:clip;max-width:100%}
   .dock-actions{gap:3px}
   .dock-actions button{height:34px;min-width:32px;font-size:11px}
   .dock-actions #termBtn,.dock-actions #cvBtn{font-size:9px;padding:0 8px;min-width:0}
-  .dock-actions #soundBtn,.dock-actions #tourBtn{display:none}
+  .dock-actions #tourBtn{display:none}
   .hero{padding:92px 16px 48px}
   .hero h1{font-size:clamp(2.85rem,13vw,4.1rem);line-height:.9;letter-spacing:-.04em}
   .glyph{font-size:12px;min-height:2.6em;padding:0 6px}
@@ -617,6 +618,7 @@ html,body{overflow-x:clip;max-width:100%}
     margin: 6px 0 0;
   }
 }
+@media(max-width:900px){.education-duo .education-grid{grid-template-columns:1fr}.edu-card{min-height:auto}}
   </style>
 </head>
 <body>
@@ -625,10 +627,10 @@ html,body{overflow-x:clip;max-width:100%}
   <nav class="dock" aria-label="Primary navigation">
     <span class="dock-logo-wrap"><button id="logoMenu" class="dock-logo" aria-label="Open full menu">JZ</button><svg class="dock-logo-ring" viewBox="0 0 50 50" aria-hidden="true"><circle id="logoProgressRing" cx="25" cy="25" r="22"/></svg></span>
     <div class="dock-links"><a href="#research">Research</a><a href="#projects">Work</a><a href="#journey">Journey</a><a href="#global">Global</a><a href="#contact">Contact</a></div>
-    <div class="dock-actions"><button id="paletteBtn" aria-label="Command palette">⌘K</button><button id="biasBtn" aria-label="Bias Lens">◎</button><button id="soundBtn" aria-label="Sound">♪</button><button id="termBtn" aria-label="Terminal">>_</button><button id="tourBtn" aria-label="30-second recruiter tour">Tour</button><button id="cvBtn" aria-label="Toggle Focus Mode (reduced visuals)" title="Focus Mode">Focus</button><button id="menuBtn" aria-label="Full menu">+</button></div>
+    <div class="dock-actions"><button id="paletteBtn" aria-label="Command palette">⌘K</button><button id="tourBtn" aria-label="30-second recruiter tour">Tour</button><button id="menuBtn" aria-label="Full menu">+</button></div>
   </nav>
   <aside class="thread"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path id="threadPath" d="M20 0 C4 24 36 45 20 70 S34 88 20 100"/></svg><span id="chapterLabel">01 // HOME</span></aside>
-  <div id="fullMenu" class="full-menu"><button id="menuClose" class="close-menu" aria-label="Close menu">×</button><nav><a href="#home">01 Home</a><a href="#research">02 Research</a><a href="#projects">03 Projects</a><a href="#skills">04 Technical Arsenal</a><a href="#triumphs">05 Triumphs</a><a href="#journey">06 Journey</a><a href="#clinical">07 Clinical &amp; Service</a><a href="#leadership">08 Leadership</a><a href="#certifications">09 Credentials &amp; Honors</a><a href="#global">10 Global</a><a href="#conferences">11 Conferences</a><a href="#media">12 Media</a><a href="#resume">13 Resume</a><a href="#contact">14 Contact</a></nav></div>
+    <div id="fullMenu" class="full-menu"><button id="menuClose" class="close-menu" aria-label="Close menu">×</button><div class="full-menu-inner"><nav><a href="#home">01 Home</a><a href="#research">02 Research</a><a href="#projects">03 Projects</a><a href="#journey">04 Journey</a><a href="#skills">05 Technical Arsenal</a><a href="#triumphs">06 Triumphs</a><a href="#clinical">07 Clinical &amp; Service</a><a href="#leadership">08 Leadership</a><a href="#certifications">09 Credentials &amp; Honors</a><a href="#global">10 Global</a><a href="#conferences">11 Conferences</a><a href="#media">12 Media</a><a href="#resume">13 Resume</a><a href="#contact">14 Contact</a></nav><div class="full-menu-tools" role="group" aria-label="Interface tools"><span class="eyebrow">TOOLS &amp; MODES</span><div class="full-menu-tool-grid"><button id="biasBtn" type="button" aria-label="Bias Lens">◎ Ethics X-Ray</button><button id="soundBtn" type="button" aria-label="Audio: Muted">♪ Audio</button><button id="termBtn" type="button" aria-label="Terminal">&gt;_ CLI Terminal</button><button id="cvBtn" type="button" aria-label="Toggle Focus Mode (reduced visuals)" title="Focus Mode">◐ Focus Mode</button></div></div></div></div>
   <div id="palette" class="palette-backdrop"><div class="palette" role="dialog" aria-label="Command palette"><input id="paletteInput" type="search" aria-controls="paletteResults" placeholder="Jump or search..."><div id="paletteResults" role="listbox" aria-label="Commands"></div></div></div>
 
   <!-- === HTML: BLOCK 1 === -->
@@ -641,11 +643,11 @@ html,body{overflow-x:clip;max-width:100%}
     <section class="section" id="projects" data-chapter="03 // PROJECTS"><header class="section-heading"><span class="eyebrow">03 // FEATURED PROJECTS</span><h2>Building Across Domains</h2><p>Bridging complex data and user-centric, functional software.</p></header><div class="project-controls"><div id="filters" class="filters"></div><div class="view-switch"><button class="active" data-view="grid">Bento</button><button data-view="canvas">Spatial</button></div><button id="gravityBtn">Break Gravity</button></div><p id="projectFilterStatus" class="project-filter-status" aria-live="polite"></p><div id="projectGrid" class="project-grid"></div><div id="spatialViewport" class="spatial-viewport museum-hidden" aria-label="Interactive spatial project board"><div class="spatial-hud"><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="reset">Reset View</button></div><div id="spatialStage" class="spatial-stage"></div></div></section>
 
     <!-- === HTML: BLOCK 4 === -->
-    <section class="section" id="skills" data-chapter="04 // TECHNICAL ARSENAL"><header class="section-heading"><span class="eyebrow">04 // TECHNICAL ARSENAL</span><h2>Tools for the Work</h2><p>Seven connected disciplines, grounded in research and practical building.</p></header><div class="skills-stack"><section class="skill-orbit liquid-glass" aria-labelledby="skillOrbitTitle"><div class="skill-orbit-heading"><span class="eyebrow">FLAGSHIP SKILLS // CONNECTED WORK</span><h3 id="skillOrbitTitle">Skill Constellation</h3><p>Select a node to trace the projects and research it powers.</p></div><div class="skill-orbit-scroll"><svg id="skillConstellation" viewBox="0 0 1000 420" role="group" aria-label="Interactive constellation of flagship skills"><g id="skillEdges"></g><g id="skillNodes"></g></svg></div><p class="mobile-swipe-hint">Swipe horizontally to explore nodes ↔</p><div id="connectedWork" class="connected-work" aria-live="polite"><p>Select a skill node to explore connected work.</p></div></section><div id="skillsDomains" class="skills-domains"></div></div></section>
+    <section class="section" id="journey" data-chapter="04 // JOURNEY"><header class="section-heading"><span class="eyebrow">04 // JOURNEY</span><h2>Dhaka → Tokyo → New York City</h2><p>From Dhaka to Tokyo to New York City — education, service, and professional roles on one path.</p></header><div class="education-duo" id="education"><h3>Education</h3><div id="educationGrid" class="education-grid"></div></div><div class="journey-experience" id="experiences"><h3>Professional Experience</h3><div class="journey-route"><svg class="journey-spine" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path id="journeySpine" d="M20 0 C4 150 36 200 20 350 S36 550 20 700 S34 850 20 1000"/></svg><div class="journey-route-label">NEW YORK CITY · PRESENT</div><div id="experienceGrid" class="journey-timeline"></div></div></div></section>
 
-    <section class="section" id="triumphs" data-chapter="05 // TRIUMPHS"><header class="section-heading"><span class="eyebrow">05 // TRIUMPHS</span><h2>Triumphant Achievements</h2><p>Recognition for excellence in research, leadership, and service.</p></header><div class="trophy-hero" id="trophyHero"><button id="trophyPrev" class="trophy-nav" aria-label="Previous honor">←</button><div id="trophyPedestalContent" class="trophy-hero-content" aria-live="polite"></div><button id="trophyNext" class="trophy-nav" aria-label="Next honor">→</button></div><div id="triumphGrid" class="trophy-shelf"></div></section>
+    <section class="section" id="skills" data-chapter="05 // TECHNICAL ARSENAL"><header class="section-heading"><span class="eyebrow">05 // TECHNICAL ARSENAL</span><h2>Tools for the Work</h2><p>Seven connected disciplines, grounded in research and practical building.</p></header><div class="skills-stack"><section class="skill-orbit liquid-glass" aria-labelledby="skillOrbitTitle"><div class="skill-orbit-heading"><span class="eyebrow">FLAGSHIP SKILLS // CONNECTED WORK</span><h3 id="skillOrbitTitle">Skill Constellation</h3><p>Select a node to trace the projects and research it powers.</p></div><div class="skill-orbit-scroll"><svg id="skillConstellation" viewBox="0 0 1000 420" role="group" aria-label="Interactive constellation of flagship skills"><g id="skillEdges"></g><g id="skillNodes"></g></svg></div><p class="mobile-swipe-hint">Swipe horizontally to explore nodes ↔</p><div id="connectedWork" class="connected-work" aria-live="polite"><p>Select a skill node to explore connected work.</p></div></section><div id="skillsDomains" class="skills-domains"></div></div></section>
 
-    <section class="section" id="journey" data-chapter="06 // JOURNEY"><header class="section-heading"><span class="eyebrow">06 // JOURNEY</span><h2>Dhaka → Tokyo → New York City</h2><p>From Dhaka to Tokyo to New York City — education, service, and professional roles on one path.</p></header><div class="education-duo" id="education"><h3>Education</h3><div id="educationGrid" class="education-grid"></div></div><div class="journey-experience" id="experiences"><h3>Professional Experience</h3><div class="journey-route"><svg class="journey-spine" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path id="journeySpine" d="M20 0 C4 150 36 200 20 350 S36 550 20 700 S34 850 20 1000"/></svg><div class="journey-route-label">NEW YORK CITY · PRESENT</div><div id="experienceGrid" class="journey-timeline"></div></div></div></section>
+    <section class="section" id="triumphs" data-chapter="06 // TRIUMPHS"><header class="section-heading"><span class="eyebrow">06 // TRIUMPHS</span><h2>Triumphant Achievements</h2><p>Recognition for excellence in research, leadership, and service.</p></header><div class="trophy-hero" id="trophyHero"><button id="trophyPrev" class="trophy-nav" aria-label="Previous honor">←</button><div id="trophyPedestalContent" class="trophy-hero-content" aria-live="polite"></div><button id="trophyNext" class="trophy-nav" aria-label="Next honor">→</button></div><div id="triumphGrid" class="trophy-shelf"></div></section>
 
     <section class="section" id="clinical" data-chapter="07 // CLINICAL &amp; SERVICE"><header class="section-heading"><span class="eyebrow">07 // CLINICAL &amp; SERVICE</span><h2>Care, Community, Place</h2><p>Clinical experience and service rooted in local communities.</p></header><div id="clinicalGrid" class="clinical-grid"></div></section>
 
@@ -720,7 +722,7 @@ html,body{overflow-x:clip;max-width:100%}
     const showToast=(message)=>{$("#toast").textContent=message;$("#toast").classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$("#toast").classList.remove("show"),1700)};
     function initPreloader(){
       const overlay=$("#preloader"),mark=$(".preloader-mark");
-      const shouldSkip=()=>sessionStorage.getItem("jz_booted")==="1"||localStorage.getItem("jz-cv")==="1"||reduceMotion.matches;
+      const shouldSkip=()=>sessionStorage.getItem("jz_booted")==="1"||reduceMotion.matches;
       let timer=0,finished=false;
       function finish(){if(finished)return;finished=true;clearTimeout(timer);clearTimeout(preloaderFallback);sessionStorage.setItem("jz_booted","1");overlay.classList.add("is-gone");overlay.removeEventListener("click",finish)}
       if(shouldSkip()){overlay.classList.add("is-gone");return}
@@ -794,6 +796,7 @@ html,body{overflow-x:clip;max-width:100%}
     const education=[
       {
         title:"St. Joseph’s University New York",place:"New York City, NY, USA",period:"2024 – Expected May 2027",sortYear:2024,city:"New York City",
+        degree:"B.S. Honors · Triple Major",majors:["Computer Science","Mathematics","Business Administration (Management Concentration)"],gpa:"4.00 GPA",highlights:["Dean's List (2024–2026)","Brooklyn Honors Program","IEEE Member (2026)"],
         description:"B.S. Honors, triple major in Computer Science, Mathematics, and Business Administration (Management concentration) · 4.00 GPA · Dean's List (2024–2026) · IEEE Member (2026).",
         courses:["ACC241 Managerial Accounting","BIO115 Intro to Human Inheritance","BIO115L Lab for BIO-115","BUS130 Organizational Behavior","BUS150/151 Business Law I & II","BUS219 Principles of Finance","BUS222 Statistics","BUS230 Human Resource Management","COM141 Computer Applications II","COM152 Computer Programming","COM200 Computer Sci: An Overview","COM210 Algorithms & Data Structures","COM249 Computer Organization / Assembly Language","COM310 Operating Systems","COM370 Advanced Computer Programming","ECO120 Macroeconomics","ENG103 Writing / Effective Communication","HON100 Fr Hon: Photog & Arts — Lovejoy's","HON100 James Baldwin — Another Country","HON100 History of Treating Mental Illness","INTN400 Internship","MAT203 Mathematical Foundations of CS","MAT205/206 Calculus I & II","MAT241 History of Mathematics","SJNY200 Transfer Seminar"],
         courseworkByTerm:[
@@ -810,6 +813,7 @@ html,body{overflow-x:clip;max-width:100%}
       },
       {
         title:"Lakeland University Japan",place:"Tokyo, Japan",period:"Fall 2025",sortYear:2025.8,city:"Tokyo",
+        degree:"Study Abroad Exchange Program",majors:["Full-Time Exchange Term · Tokyo Campus"],gpa:"4.00 GPA",highlights:["Dean's Honors List","LUJ World Expo Presenter"],
         description:"Study Abroad Exchange Program · 4.00 GPA · Dean's Honors List.",
         courses:["ACC210 Financial Accounting Principles","BUS100 Process of Management","BUS301 Management Information Systems","BUS370 Intercultural Communications","COM211 Interpersonal Communication","ECN230 Microeconomics","HISSS2 / SOCSS1 Self and Society","INST111 Beyond Borders","JPN200 Intermediate Japanese","MKT200 Marketing","SAB150 Study Abroad"]
       }
@@ -877,7 +881,7 @@ html,body{overflow-x:clip;max-width:100%}
     const honors=[
       ["SJNY Brooklyn Honors Program","Inducted 2024","Completed 4 honors seminars, 6 honors concentrations, and 6 workshops. Preparing an honors thesis and presenting at the annual symposium."],
       ["Northeast Regional Honors Council","Inducted 2025","Active academic presentation, panel moderation, and publishing workshop participation in Harrisburg and New Haven."],
-      ["Sigma Iota Chi Honors Society","Inducted 2025","National recognition for scholarly achievement and leadership across liberal arts and sciences."],
+      ["Sigma Iota Chi","Inducted 2025","National recognition for scholarly achievement and leadership across liberal arts and sciences."],
       ["Delta Epsilon Sigma","Inducted 2026","Jesuit national honor society committed to service, common-good leadership, and intellectual rigor."]
     ];
     const globals=[
@@ -1415,7 +1419,7 @@ html,body{overflow-x:clip;max-width:100%}
     // === JS: BLOCK 4 ===
     const flagshipSkills=[
       {name:"PyTorch",x:105,y:82},{name:"Python",x:270,y:70},{name:"Three.js",x:438,y:92},{name:"Ethereum",x:610,y:70},{name:"Earth Engine",x:790,y:92},{name:"Arduino",x:930,y:80},
-      {name:"React",x:170,y:218},{name:"Ethical AI",x:350,y:232},{name:"SHAP",x:530,y:205},{name:"GIS",x:710,y:230},{name:"Nilearn / fMRI",x:860,y:218},{name:"NASA APIs",x:510,y:350}
+      {name:"React",x:170,y:218},{name:"Ethical AI",x:350,y:232},{name:"SHAP",x:530,y:205},{name:"GIS",x:710,y:230},{name:"Nilearn",x:860,y:218},{name:"NASA APIs",x:510,y:350}
     ];
     const flagshipEdges=[[0,1],[0,7],[0,8],[1,6],[1,7],[2,11],[2,6],[3,7],[3,8],[4,8],[4,9],[4,11],[5,9],[5,11],[6,7],[7,8],[8,9],[8,10],[9,11],[10,11]];
     const paperSkillTerms={
@@ -1424,12 +1428,12 @@ html,body{overflow-x:clip;max-width:100%}
       "Earth Engine":["earth engine","gedi","hyperspectral","vegetation","remote sensing"],
       "Arduino":["arduino","robotics"],"React":["react"],"Ethical AI":["ethical","bias","emotion","ethics"],
       "SHAP":["shap","feature attribution","explainab"],"GIS":["geospatial","gis","remote sensing","forest","vegetation"],
-      "Nilearn / fMRI":["nilearn","fmri","neuroscience"],"NASA APIs":["nasa","space apps","gedi","planetary"]
+      "Nilearn":["nilearn","fmri","neuroscience"],"NASA APIs":["nasa","space apps","gedi","planetary"]
     };
     const projectSkillAliases={
       "PyTorch":["pytorch","resnet","transformer"],"Three.js":["three.js","webgl"],"Earth Engine":["earth engine","gee"],
       "Ethical AI":["ethical ai","bias mitigation"],"SHAP":["shap"],"GIS":["gis","geospatial","remote sensing"],
-      "Nilearn / fMRI":["nilearn","fmri","neuroscience"],"NASA APIs":["nasa api","nasa data","nasa"]
+      "Nilearn":["nilearn","fmri","neuroscience"],"NASA APIs":["nasa api","nasa data","nasa"]
     };
     const allResearchOutputs=[...researchSets.publications,...researchSets.presentations,...researchSets.abstracts];
     function projectMatchesSkill(project,skill){
@@ -1518,7 +1522,16 @@ html,body{overflow-x:clip;max-width:100%}
     });
     trophyHero.addEventListener("pointerleave",()=>{trophyHero.style.transform="";trophyHero.style.setProperty("--trophy-x","50%");trophyHero.style.setProperty("--trophy-y","45%")});
 
-    $("#educationGrid").innerHTML=education.map((item,index)=>`<article class="timeline-card" tabindex="0" data-education="${index}">${item.city==="Tokyo"?'<span class="journey-waypoint">TOKYO · FALL 2025</span>':""}<span class="eyebrow">${item.period} · ${item.place}</span><h3>${item.title}</h3><p>${item.description}</p></article>`).join("");
+    $("#educationGrid").innerHTML=education.map((item,index)=>`
+      <article class="timeline-card edu-card" tabindex="0" data-education="${index}">
+        <div class="edu-card-top"><span class="eyebrow">${item.period} · ${item.place}</span><span class="edu-gpa">${item.gpa}</span></div>
+        <h3>${item.title}</h3>
+        <p class="edu-degree">${item.degree}</p>
+        <div class="edu-block"><span class="edu-label">${item.majors.length>1?"MAJORS":"PROGRAM"}</span><ul class="edu-majors">${item.majors.map(major=>`<li>${major}</li>`).join("")}</ul></div>
+        <div class="edu-highlights">${item.highlights.map(highlight=>`<span>${highlight}</span>`).join("")}</div>
+        <span class="edu-cue">View Coursework (${item.courses.length} courses) ↗</span>
+      </article>
+    `).join("");
     $$("[data-education]").forEach(card=>card.addEventListener("click",()=>{
       const item=education[Number(card.dataset.education)];
       const coursework=item.courseworkByTerm?item.courseworkByTerm.map(([term,courses])=>`<div class="coursework-group"><h4>${term}</h4><ul>${courses.map(course=>`<li>${course}</li>`).join("")}</ul></div>`).join(""):`<ul>${item.courses.map(course=>`<li>${course}</li>`).join("")}</ul>`;
@@ -1915,7 +1928,7 @@ html,body{overflow-x:clip;max-width:100%}
     function closePalette(restoreFocus=true){if(!palette.classList.contains("open"))return;palette.classList.remove("open");if(restoreFocus)$("#paletteBtn").focus()}
     function selectPalette(index,focus=false){const buttons=$$("button",results);if(!buttons.length){selectedPalette=0;return}selectedPalette=(index+buttons.length)%buttons.length;buttons.forEach((button,i)=>button.setAttribute("aria-selected",String(i===selectedPalette)));if(focus)buttons[selectedPalette].focus()}
     $("#paletteBtn").addEventListener("click",openPalette);palette.addEventListener("click",event=>{if(event.target===palette)closePalette()});
-    const commands=[["Home","#home"],["Research","#research"],["Projects","#projects"],["Technical Arsenal","#skills"],["Education","#education"],["Experience","#experiences"],["Clinical & Service","#clinical"],["Leadership","#leadership"],["Certifications","#certifications"],["Honors","#honors"],["Global","#global"],["Conferences","#conferences"],["Media & Press","#media"],["Resume","#resume"],["Contact","#contact"],["Download Resume","action:resume"],["Open Jawad's AI","action:ai"],["Copy Email","action:email"],["Toggle Focus Mode (Minimal View)","action:cv"],["Toggle Blueprint Mode (Shift+B)","action:blueprint"],["Launch 30s Recruiter Tour","action:tour"],["Open CLI Terminal (~)","action:terminal"],["Toggle Bias Lens (Ethics X-Ray)","action:bias"],["Cycle Audio Synthesizer (♪)","action:sound"],["Break / Restore Gravity","action:gravity"],["Open Top Secret Lab (Hold JZ)","action:secret"],...projects.map(project=>[project.title,project.id])];
+    const commands=[["Home","#home"],["Research","#research"],["Projects","#projects"],["Journey","#journey"],["Education","#education"],["Experience","#experiences"],["Technical Arsenal","#skills"],["Triumphs","#triumphs"],["Clinical & Service","#clinical"],["Leadership","#leadership"],["Certifications","#certifications"],["Honors","#honors"],["Global","#global"],["Conferences","#conferences"],["Media & Press","#media"],["Resume","#resume"],["Contact","#contact"],["Download Resume","action:resume"],["Open Jawad's AI","action:ai"],["Copy Email","action:email"],["Toggle Focus Mode (Minimal View)","action:cv"],["Toggle Blueprint Mode (Shift+B)","action:blueprint"],["Launch 30s Recruiter Tour","action:tour"],["Open CLI Terminal (~)","action:terminal"],["Toggle Bias Lens (Ethics X-Ray)","action:bias"],["Cycle Audio Synthesizer (♪)","action:sound"],["Break / Restore Gravity","action:gravity"],["Open Top Secret Lab (Hold JZ)","action:secret"],...projects.map(project=>[project.title,project.id])];
     function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
     function renderPalette(query=""){
       const matches=commands.filter(command=>command[0].toLowerCase().includes(query.toLowerCase()));
@@ -1943,7 +1956,7 @@ html,body{overflow-x:clip;max-width:100%}
     if(heroCtx){resizeHeroCanvas();updateHeroCanvas();addEventListener("resize",resizeHeroCanvas,{passive:true});heroSection.addEventListener("pointermove",event=>{const rect=heroSection.getBoundingClientRect();pointer={x:event.clientX-rect.left,y:event.clientY-rect.top,active:true}},{passive:true});heroSection.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});if("IntersectionObserver" in window)new IntersectionObserver(entries=>{heroInView=entries[0].isIntersecting;updateHeroCanvas()}).observe(heroSection);document.addEventListener("visibilitychange",updateHeroCanvas);reduceMotion.addEventListener?.("change",updateHeroCanvas)}
     const heroCta=$(".hero-cta");heroCta.addEventListener("pointermove",event=>{if(!matchMedia("(pointer:fine)").matches||reduceMotion.matches)return;const rect=heroCta.getBoundingClientRect(),dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);heroCta.style.transform=`translate(${dx*.12}px,${dy*.18}px)`},{passive:true});heroCta.addEventListener("pointerleave",()=>heroCta.style.transform="");
 
-    const cvMode=localStorage.getItem("jz-cv")==="1";document.body.classList.toggle("cv-mode",cvMode);$("#cvBtn").classList.toggle("active",cvMode);updateHeroCanvas();$("#cvBtn").addEventListener("click",()=>{const active=document.body.classList.toggle("cv-mode");if(active)restoreGravity(false);$("#cvBtn").classList.toggle("active",active);localStorage.setItem("jz-cv",active?"1":"0");updateHeroCanvas();showToast(active?"Focus Mode enabled":"Showcase Mode restored")});
+    document.body.classList.remove("cv-mode");$("#cvBtn").classList.remove("active");updateHeroCanvas();$("#cvBtn").addEventListener("click",()=>{const active=document.body.classList.toggle("cv-mode");if(active)restoreGravity(false);$("#cvBtn").classList.toggle("active",active);updateHeroCanvas();showToast(active?"Focus Mode enabled":"Showcase Mode restored")});
     $("#termBtn").addEventListener("click",openTerminal);$("#tourBtn").addEventListener("click",startRecruiterTour);$("#homeTourBtn").addEventListener("click",startRecruiterTour);
     let last=scrollY;addEventListener("scroll",()=>{$(".dock").classList.toggle("retracted",scrollY>last&&scrollY>160);last=scrollY;const max=document.documentElement.scrollHeight-innerHeight;$("#threadPath").style.strokeDashoffset=String(100-(max?scrollY/max:0)*100);const active=[...$$("section[data-chapter]")].reverse().find(s=>s.getBoundingClientRect().top<innerHeight*.45);if(active)$("#chapterLabel").textContent=active.dataset.chapter},{passive:true});
 
@@ -1957,7 +1970,7 @@ html,body{overflow-x:clip;max-width:100%}
     document.addEventListener("keydown",event=>{if(event.repeat||!["Enter"," "].includes(event.key))return;const card=event.target.closest('[tabindex="0"]');if(!card||event.target!==card||card.matches("#home h1"))return;event.preventDefault();card.click()});
     // === JS: BLOCK 6 ===
     const soundButton=$("#soundBtn"),biasLens=$("#biasLens"),cursorRing=$("#cursorRing");
-    let soundMode=0,audioContext=null,ambientAudio=null;
+    let soundMode=1,audioContext=null,ambientAudio=null;
     function ensureAudioContext(){
       if(audioContext)return audioContext;
       const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -1998,7 +2011,9 @@ html,body{overflow-x:clip;max-width:100%}
     function updateSoundButton(){
       const label=["Audio: Muted","Audio: Glass Ticks","Audio: Ambient + Ticks"][soundMode];
       soundButton.setAttribute("aria-label",label);soundButton.setAttribute("aria-pressed",String(soundMode>0));
-      soundButton.innerHTML=`♪<span class="eq-bars ${soundMode?"active":""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+      soundButton.classList.toggle("active",soundMode>0);
+      const shortLabel=["Audio: Off","Audio: Ticks","Audio: Ambient"][soundMode];
+      soundButton.innerHTML=`♪ <span>${shortLabel}</span><span class="eq-bars ${soundMode?"active":""}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
     }
     updateSoundButton();
     function setSoundMode(mode,notify=true){
@@ -2046,7 +2061,9 @@ html,body{overflow-x:clip;max-width:100%}
     function toggleBias(force){
       const next=typeof force==="boolean"?force:!biasActive;
       if(next&&document.body.classList.contains("cv-mode")){showToast("Bias Lens is disabled in Focus Mode.");return}
+      if(next)closeMenu();
       biasActive=next;biasLens.classList.toggle("open",biasActive);biasLens.setAttribute("aria-hidden",String(!biasActive));document.body.classList.toggle("bias-active",biasActive);
+      $("#biasBtn").classList.toggle("active",biasActive);
       if(biasActive)updateBiasLensAt(biasPoint.x,biasPoint.y);else biasDragging=false;
     }
     $("#biasBtn").addEventListener("click",()=>toggleBias());
@@ -2117,7 +2134,7 @@ html,body{overflow-x:clip;max-width:100%}
       if(!termOutput.childElementCount){printTerminal("Portfolio CLI · Type `help` to list commands.","terminal-line")}
       termInput.focus();
     }
-    function closeTerminal(restoreFocus=true){const wasOpen=terminal.classList.contains("open");terminal.classList.remove("open");terminal.setAttribute("aria-hidden","true");if(wasOpen&&restoreFocus)$("#termBtn").focus()}
+    function closeTerminal(restoreFocus=true){const wasOpen=terminal.classList.contains("open");terminal.classList.remove("open");terminal.setAttribute("aria-hidden","true");if(wasOpen&&restoreFocus)$("#menuBtn").focus()}
     $("#terminalClose").addEventListener("click",closeTerminal);
     function celebrateHire(){
       if(reduceMotion.matches)return;
@@ -2323,7 +2340,7 @@ html,body{overflow-x:clip;max-width:100%}
       if(!editable&&(event.key==="`"||event.key==="~"||event.code==="Backquote")){event.preventDefault();if(terminal.classList.contains("open"))closeTerminal();else openTerminal();return}
       if(event.key==="Escape"){
         if($("#myAiPanel").classList.contains("open")){closeJawadAI();return}
-        const focusTarget=secretLab.classList.contains("open")?$("#logoMenu"):terminal.classList.contains("open")?$("#termBtn"):palette.classList.contains("open")?$("#paletteBtn"):menu.classList.contains("open")?$("#menuBtn"):$("#pdfModal").classList.contains("open")?$("#quickView"):$("#drawer").classList.contains("open")?lastDrawerTrigger:null;
+        const focusTarget=secretLab.classList.contains("open")?$("#logoMenu"):terminal.classList.contains("open")?$("#menuBtn"):palette.classList.contains("open")?$("#paletteBtn"):menu.classList.contains("open")?$("#menuBtn"):$("#pdfModal").classList.contains("open")?$("#quickView"):$("#drawer").classList.contains("open")?lastDrawerTrigger:null;
         closePalette(false);closeMenu();closeDrawer(false);$("#pdfModal").classList.remove("open");
         closeTerminal(false);closeSecretLab(false);stopRecruiterTour();toggleBias(false);$("#preloader").classList.add("is-gone");
         focusTarget?.focus();
